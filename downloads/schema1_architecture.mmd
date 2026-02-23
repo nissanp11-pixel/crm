@@ -1,0 +1,61 @@
+graph TB
+    subgraph Level1["УРОВЕНЬ 1: ПОЛЬЗОВАТЕЛИ"]
+        U1[Менеджер по продажам]
+        U2[Руководитель]
+        U3[Сотрудник отдела]
+        U4[Новичок]
+    end
+    
+    subgraph Level2["УРОВЕНЬ 2: ЗАХВАТ ДАННЫХ"]
+        AT[Action Tracker JavaScript]
+        AT -->|События| EL[Event Listeners]
+        AT -->|Контекст| CE[Context Enrichment]
+        AT -->|Буфер| BF[Action Buffer]
+    end
+    
+    subgraph Level3["УРОВЕНЬ 3: ОБРАБОТКА"]
+        API[API Gateway Flask]
+        API --> AUTH[Authentication]
+        API --> VAL[Validation]
+        API --> STORE[Action Storage]
+    end
+    
+    subgraph Level4["УРОВЕНЬ 4: ИНТЕЛЛЕКТ"]
+        PDE[Pattern Detection Engine]
+        PDE -->|Паттерны| AIAT[AI Agent Training]
+        AIAT -->|Агрегация| DTB[Digital Twin Builder]
+        DTB -->|Обобщение| GKC[Global Knowledge Core]
+    end
+    
+    subgraph Level5["УРОВЕНЬ 5: ХРАНИЛИЩЕ"]
+        DB[(PostgreSQL Database)]
+        DB --> T1[action_events]
+        DB --> T2[user_patterns]
+        DB --> T3[ai_agents]
+        DB --> T4[digital_twins]
+        DB --> T5[global_knowledge]
+        
+        CACHE[(Redis Cache)]
+        CACHE --> C1[Сессии]
+        CACHE --> C2[Предсказания]
+    end
+    
+    U1 & U2 & U3 & U4 -->|Действия в браузере| AT
+    AT -->|HTTPS POST| API
+    API -->|Запись| STORE
+    STORE -->|Сохранение| DB
+    
+    DB -->|Данные| PDE
+    PDE -->|Обучение| AIAT
+    AIAT -->|Память агента| DB
+    DTB -->|Граф процессов| DB
+    GKC -->|Знания| DB
+    
+    DB -->|Подсказки| API
+    API -->|UI| U1 & U2 & U3 & U4
+    
+    style Level1 fill:#e3f2fd
+    style Level2 fill:#fff3e0
+    style Level3 fill:#f3e5f5
+    style Level4 fill:#e8f5e9
+    style Level5 fill:#fce4ec

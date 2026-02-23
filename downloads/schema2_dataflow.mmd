@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant User as Пользователь
+    participant Browser as Браузер (JS Tracker)
+    participant API as API Gateway
+    participant DB as База данных
+    participant Worker as Background Worker
+    participant Agent as AI Agent
+    participant Twin as Digital Twin
+    participant Global as Global Core
+    
+    User->>Browser: [1] Клик/Ввод/Навигация
+    Browser->>Browser: [2] Обогащение контекстом
+    Browser->>Browser: [3] Буферизация (10 шт)
+    Browser->>API: [4] POST /api/tracking/action
+    API->>DB: [5] INSERT action_events
+    
+    Note over Worker: Каждые 5 минут
+    Worker->>DB: [6] Запрос новых действий
+    Worker->>Worker: [7] Pattern Detection<br/>(n-граммы, частота, тест)
+    Worker->>DB: [8] INSERT user_patterns
+    
+    Worker->>Agent: [9] Обновление AI-агента<br/>(память, личность)
+    Agent->>DB: [10] UPDATE ai_agents
+    
+    Note over Worker: Каждый час
+    Worker->>Twin: [11] Агрегация паттернов
+    Twin->>Twin: [12] Анализ графа<br/>(узкие места, оптимизации)
+    Twin->>DB: [13] UPDATE digital_twins
+    
+    Note over Worker: Каждый день
+    Worker->>Global: [14] Федеративное обучение<br/>(анонимизация)
+    Global->>DB: [15] INSERT global_knowledge
+    
+    DB-->>API: Подсказки агента
+    API-->>Browser: Отображение UI
+    Browser-->>User: Предложение автоматизации
+    
+    User->>Browser: Принятие подсказки
+    Note over User,Global: ЦИКЛ ПОВТОРЯЕТСЯ
